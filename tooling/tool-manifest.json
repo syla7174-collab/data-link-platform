@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "0.1",
+  "tools": {
+    "powershell": {
+      "command": "pwsh",
+      "minimumVersion": "7.4.0",
+      "required": true,
+      "purpose": "Run platform pipelines, connectors, transforms, and tooling scripts.",
+      "localCachePaths": [
+        ".tools/powershell/pwsh.exe",
+        "00_Env/Installers/7/pwsh.exe"
+      ],
+      "installHint": "Install PowerShell 7 or provide a local pwsh.exe under .tools/powershell/."
+    }
+  }
+}

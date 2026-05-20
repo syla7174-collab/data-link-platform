@@ -1,0 +1,30 @@
+{
+  "name": "local-csv-to-local-csv",
+  "steps": [
+    {
+      "name": "extract-employees",
+      "type": "extract",
+      "connector": "local-file",
+      "source": "input",
+      "pattern": "employees.csv",
+      "output": "work/raw"
+    },
+    {
+      "name": "transform-active-employees",
+      "type": "transform",
+      "script": "transform.ps1",
+      "input": "work/raw/employees.csv",
+      "output": "output/active-employees.csv",
+      "reject": "reject"
+    },
+    {
+      "name": "archive-output",
+      "type": "load",
+      "connector": "local-file",
+      "input": "output",
+      "pattern": "active-employees.csv",
+      "archive": "archive",
+      "reject": "reject"
+    }
+  ]
+}

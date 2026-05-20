@@ -1,0 +1,30 @@
+{
+  "name": "kintai-skysea-to-company-example",
+  "steps": [
+    {
+      "name": "extract-skysea-sample",
+      "type": "extract",
+      "connector": "local-file",
+      "source": "sample-data",
+      "pattern": "skysea-operations.csv",
+      "output": "work/raw"
+    },
+    {
+      "name": "transform-skysea-to-company",
+      "type": "transform",
+      "script": "transforms/skysea-to-company.ps1",
+      "input": "work/raw/skysea-operations.csv",
+      "output": "output/company-pattern2.csv",
+      "reject": "reject"
+    },
+    {
+      "name": "archive-company-output",
+      "type": "load",
+      "connector": "local-file",
+      "input": "output",
+      "pattern": "company-pattern2.csv",
+      "archive": "archive",
+      "reject": "reject"
+    }
+  ]
+}
